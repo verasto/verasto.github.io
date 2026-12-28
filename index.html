@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vera Stockmayer</title>
     <style>
-        :root { --accent: #527d8c; --muted: #666; --line: #ccc; }
+        :root { --content-width: 1000px; /* width of ALL text, figures and photos on wide screens */ --accent: #527d8c; --muted: #666; --line: #ccc; }
         * { box-sizing: border-box; margin: 0; }
         body { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: #222; }
 
@@ -17,11 +17,11 @@
         nav a:hover { color: var(--accent); }
 
         /* Shared */
-        section { padding: 110px 10%; }
+        /* Every section shares one centered column: --content-width at most, with at least 10% margin on each side */
+        section { padding: 110px max(10%, calc((100% - var(--content-width)) / 2)); }
         /* Normal text: change font-size here (1rem = 16px, 1.125rem = 18px) */
         section p { font-size: 1.125rem; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
         .section-title { margin-bottom: 50px; font-size: 2.5rem; font-weight: 300; }
-        .bio-container, .research-container { max-width: 1100px; margin: auto; }
         .photo-placeholder { display: flex; align-items: center; justify-content: center; height: 300px; background: #d9d9d5; color: #777; }
         .bio img, .photo-grid img { display: block; width: 100%; height: 300px; object-fit: cover; }
 
@@ -44,13 +44,13 @@
         .research-item h4 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 500; }
         /* Subsection titles inside a research item (e.g. under "Polar Climate") */
         .research-sub { margin: 25px 0 6px; font-size: 1.2rem; font-weight: 500; color: var(--accent); }
-        .research-item p { max-width: 800px; color: var(--muted); }
+        .research-item p { color: var(--muted); }
         /* Intro paragraphs directly under a heading like "Current projects" */
         .research-category > p { color: var(--muted); }
         /* Normal space between consecutive paragraphs in the research section */
         .research p + p { margin-top: 12px; }
         /* Paper link: a white card that opens the paper in a new tab */
-        .paper-card { display: block; max-width: 800px; margin-top: 15px; padding: 18px 22px; background: #fff; border-left: 3px solid var(--accent); color: inherit; text-decoration: none; }
+        .paper-card { display: block; margin-top: 15px; padding: 18px 22px; background: #fff; border-left: 3px solid var(--accent); color: inherit; text-decoration: none; }
         .paper-card:hover { box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
         .paper-card + .research-item { margin-top: 30px; }
         .paper-card span { display: block; }
@@ -58,14 +58,14 @@
         .paper-meta { font-size: .9rem; color: var(--muted); }
         .paper-link { margin-top: 6px; font-size: .9rem; color: var(--accent); }
 
-        /* Figure: scales with the window (full width on small screens, at most 950px), on a white card */
-        .research-figure { max-width: 950px; margin: 35px auto; padding: 20px; background: #fff; }
+        /* Figure: fills the content width, on a white card */
+        .research-figure { margin: 35px 0; padding: 20px; background: #fff; }
         .research-figure img { display: block; width: 100%; height: auto; }
         .research-figure figcaption { margin-top: 10px; font-size: .85rem; line-height: 1.5; color: var(--muted); }
         /* Text with a smaller figure to its right (stacks on phones) */
         .figure-beside { display: flex; align-items: flex-start; gap: 35px; margin-bottom: 15px; }
         .figure-text { flex: 1; min-width: 0; }
-        .figure-beside .research-figure { flex: 0 0 36%; max-width: 380px; margin: 0; padding: 15px; }
+        .figure-beside .research-figure { flex: 0 0 36%; margin: 0; padding: 15px; }
         .figure-beside.flip { flex-direction: row-reverse; }
         /* Fieldwork photos: width set per photo with --w */
         .field-photo { flex: 0 0 var(--w, 40%); margin: 0; }
@@ -73,7 +73,7 @@
 
         /* Photography */
         /* Intro paragraphs: 20px between them, 70px before "Landscape" */
-        .photo-intro { max-width: 750px; margin-bottom: 20px; color: var(--muted); }
+        .photo-intro { margin-bottom: 20px; color: var(--muted); }
         .photo-intro:last-of-type { margin-bottom: 70px; }
         .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
         /* Analog: one photo per row, full frame (no cropping), each fits within the screen height */
@@ -285,7 +285,7 @@ microstructure sonde, moving vessel profiler, monitoring air-sea flux measuremen
         
         
         <p class="photo-intro">In my free time, I love to go outside and explore the environment around me. Mostly somewhere in the mountains, preferably for several days or weeks with just my tent and camera, or wandering through the streets of a city.</p>
-        <p class="photo-intro">While I mostly use a lightweight and compact mirrorless camera, I recently rediscovered an old treasure: a film camera. Learning to shoot film and develop it myself has been one of the most rewarding experiences in my photographic journey. I love how much precise every step has to be, and how the excitement builds throughout the process. And it is incredibly satisfying to finally hold the finished result in your hands, knowing how much time, care, and effort went into creating it.</p>
+        <p class="photo-intro">While I mostly use a lightweight and compact mirrorless camera, I recently rediscovered an old treasure: a film camera. Learning to shoot film and develop it myself has been one of the most rewarding experiences in my photographic journey. I love how precise every step has to be, and how the excitement builds throughout the process. And it is incredibly satisfying to finally hold the finished result in your hands, knowing how much time, care, and effort went into creating it.</p>
         
         <p class="photo-intro">Most of my photographs are black and white. Without color, an image is reduced to its structure: lines, repeating patterns, reflections, and the contrast between light and shadow. That is mainly what interests me.  </p>
         <div class="research-category">
