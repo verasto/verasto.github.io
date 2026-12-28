@@ -40,11 +40,62 @@
         .research-item { padding: 25px 0; border-top: 1px solid var(--line); }
         .research-item:last-child { border-bottom: 1px solid var(--line); }
         .research-item h4 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 500; }
+        /* Subsection titles inside a research item (e.g. under "Polar Climate") */
+        .research-sub { margin: 25px 0 6px; font-size: 1.05rem; font-weight: 500; color: var(--accent); }
         .research-item p { max-width: 800px; color: var(--muted); }
+        /* Intro paragraphs directly under a heading like "Current projects" */
+        .research-category > p { color: var(--muted); }
+        /* Normal space between consecutive paragraphs in the research section */
+        .research p + p { margin-top: 12px; }
+        /* Paper link: a white card that opens the paper in a new tab */
+        .paper-card { display: block; max-width: 800px; margin-top: 15px; padding: 18px 22px; background: #fff; border-left: 3px solid var(--accent); color: inherit; text-decoration: none; }
+        .paper-card:hover { box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+        .paper-card + .research-item { margin-top: 30px; }
+        .paper-card span { display: block; }
+        .paper-title { font-weight: 500; }
+        .paper-meta { font-size: .9rem; color: var(--muted); }
+        .paper-link { margin-top: 6px; font-size: .9rem; color: var(--accent); }
+
+        /* Figure: scales with the window (full width on small screens, at most 950px), on a white card */
+        .research-figure { max-width: 950px; margin: 35px auto; padding: 20px; background: #fff; }
+        .research-figure img { display: block; width: 100%; height: auto; }
+        .research-figure figcaption { margin-top: 10px; font-size: .85rem; line-height: 1.5; color: var(--muted); }
+        /* Text with a smaller figure to its right (stacks on phones) */
+        .figure-beside { display: flex; align-items: flex-start; gap: 35px; margin-bottom: 15px; }
+        .figure-text { flex: 1; min-width: 0; }
+        .figure-beside .research-figure { flex: 0 0 36%; max-width: 380px; margin: 0; padding: 15px; }
+        .figure-beside.flip { flex-direction: row-reverse; }
+        /* Fieldwork photos: width set per photo with --w */
+        .field-photo { flex: 0 0 var(--w, 40%); margin: 0; }
+        .field-photo img { display: block; width: 100%; height: auto; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); }
 
         /* Photography */
-        .photo-intro { max-width: 750px; margin-bottom: 50px; color: var(--muted); }
+        /* Intro paragraphs: 20px between them, 70px before "Landscape" */
+        .photo-intro { max-width: 750px; margin-bottom: 20px; color: var(--muted); }
+        .photo-intro:last-of-type { margin-bottom: 70px; }
         .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        /* Analog: one photo per row, full frame (no cropping), each fits within the screen height */
+        .photo-stack { display: flex; flex-direction: column; align-items: center; gap: 40px; margin-top: 40px; }
+        .photo-stack img { display: block; max-width: 100%; max-height: 90vh; width: auto; height: auto; }
+        /* Two vertical photos side by side */
+        .photo-pair { display: flex; justify-content: center; gap: 20px; width: 100%; }
+        .photo-pair img { max-width: calc(50% - 10px); }
+        /* Landscape: full frame (no cropping). Each group of photos is set apart by extra space.
+           Photos in a row share one height; --r is each item's width ÷ height
+           (1.5 = horizontal, .667 = vertical, .75 = two horizontals stacked) */
+        .photo-mosaic { display: flex; flex-direction: column; gap: 60px; }
+        .mosaic-group { display: flex; flex-direction: column; gap: 15px; }
+        .mosaic-title { margin-bottom: 5px; font-size: 1.25rem; font-weight: 500; color: #222; }
+        .mosaic-row { display: flex; justify-content: center; align-items: flex-start; gap: 15px; }
+        .mosaic-row > * { flex: var(--r) 1 0; min-width: 0; }
+        .mosaic-row img, .mosaic-stack img { display: block; width: 100%; height: auto; }
+        /* Two photos stacked on top of each other, sitting next to one taller photo */
+        .mosaic-stack { display: flex; flex-direction: column; gap: 15px; }
+        /* The photo beside a stack gets extra width to make up for the gap inside the stack,
+           so both end at exactly the same height (15px = the gap) */
+        .mosaic-row img.fill { flex-basis: calc(15px * var(--r)); }
+        /* A single photo per row: keep it within the screen height */
+        .mosaic-row img:only-child { flex: none; max-width: calc(85vh * var(--r)); }
 
         footer { padding: 50px 10%; background: #26383e; color: #fff; text-align: center; }
 
@@ -57,7 +108,12 @@
             section { padding: 80px 7%; }
             .bio-container, .photo-grid { grid-template-columns: 1fr; }
             .bio-container { gap: 40px; }
-        }
+            .figure-beside, .figure-beside.flip { flex-direction: column; }
+            .field-photo { flex: none; width: 100%; max-width: 480px; margin: 0 auto; }
+            .figure-beside .research-figure { flex: none; width: 100%; max-width: 480px; margin: 0 auto; }
+            .photo-mosaic { gap: 40px; }
+            .mosaic-row { flex-direction: column; }
+            .mosaic-row > *, .mosaic-row img:only-child { flex: none; width: 100%; max-width: none; }        }
     </style>
 </head>
 
@@ -69,20 +125,22 @@
             <a href="#bio">BIO</a>
             <a href="#research">RESEARCH</a>
             <a href="#photography">PHOTOGRAPHY</a>
+            <a href="#contact">CONTACT</a>
         </nav>
     </header>
 
     <section class="hero">
-        <p>Welcome! This is where I share some of my work through the lens of an oceanography PhD student and my camera.</p>
+        <p> Physical oceanography · Climate variability · Photography </p>
     </section>
 
     <section id="bio" class="bio">
         <div class="bio-container">
             <div class="bio-text">
                 <h2 class="section-title">BIO</h2>
-                <p>Hi! My name is Vera and I am an oceanography PhD student at University of Hawaiʻi at Mānoa interested in understanding
-                    the physical processes of climate variability in the tropical Pacific. ... current decadal, past ...</p>
-                <p>My research combines numerical modeling, observations, ... to investigate ...</p>
+                <p>Hi, welcome! My name is Vera and I am a PhD student in Oceanography at the University of Hawaiʻi at Mānoa. I am interested in understanding
+                    the physical processes of climate variability in the tropical Pacific. Currently, I am studying mechanisms related to the ocean circulation that can impact the tropical Pacific climate on timescales from multiple years to decades. 
+                    For previous projects, I've been looking at Tropical Instability Waves in the Atlantic, the polar oceanography and weather in fjords around Svalbard, and longterm variations in the hydrography of the Baltic Sea. </p>
+                <p>My research combines numerical modeling, statistical models and observations to investigate oceanic and atmospheric processes across a wide range of scales.</p>
                 <p>Outside of research, I use photography as another way of observing the world around me, looking for patterns, special angles and interesting light.</p>
             </div>
             <img src="images/vera.jpeg" style="object-position: 30% center;">
@@ -94,26 +152,126 @@
             <h2 class="section-title">RESEARCH</h2>
 
             <div class="research-category">
-                <h3>Current</h3>
-                <div class="research-item">
-                    <h4>Current Research Project</h4>
-                    <p>Description of your current research, questions, methods, and what you are hoping to understand.</p>
+                <h3>Current projects</h3>
+                <p>My current research focuses on the dynamics of low-frequency climate variability in the tropical Pacific ocean. The most prominent mode of climate variability in the tropical Pacific is the El Niño - Southern Oscillation (ENSO). However, the ocean and atmosphere in the tropical Pacific also change on decadal time scales. What causes these slow changes? And how are they related to ENSO? For example, can the slow variations lead to stronger or more frequent El Niños? These are questions I address in my PhD.  
+                </p>
+
+                <p>In particular, I am focusing on the role of the upper-ocean circulation (indicated with blue arrows below) in Pacific decadal variability. So far, I have been looking at subsurface temperature anomalies with a certain density (we also call them spiciness anomalies), which are carried by the slow ocean circulation to the tropical Pacific and can impact the surface through equatorial upwelling.</p>
+                <figure class="research-figure">
+                    <img src="images/image19.png" alt="Map of the Pacific showing subsurface temperature anomalies, with arrows for the upper-ocean circulation carrying them to the equator and upwelling to the surface">
+                </figure>
+                <p>More details are described in this article:</p>
+                <a class="paper-card" href="https://doi.org/10.1175/JCLI-D-25-0518.1" target="_blank" rel="noopener">
+                    <span class="paper-title">Decadal Spiciness Variability in the Subtropical–Tropical Pacific in the CESM2 Large Ensemble</span>
+                    <span class="paper-meta">Stockmayer, V., Schneider, N., Stuecker, M. F. &amp; Lübbecke, J. F. · Journal of Climate 39(11), 3173–3188 (2026)</span>
+                    <span class="paper-link">Read the paper →</span>
+                </a>
+                    <div class="research-item">
+                    <h4>Decadal spiciness LIM</h4>
+                    <p>To test the relationship between the subsurface spiciness anomalies and decadal sea surface temperatures (SSTs), we trained a very simple statistical model (a linear inverse model, short LIM) with thousands of years of data from the Community Earth System Model version 2 (CESM2) - Large Ensemble. The LIM indicates that there is a statistical relationship, with Southern Hemispheric spiciness anomalies being potential precursors of a decadal SST signal.       </p>
                 </div>
-                <div class="research-item">
-                    <h4>Ocean &amp; Climate Variability</h4>
-                    <p>Description of another current research topic, including relevant modeling, observations, or climate processes.</p>
+                    <div class="research-item">
+                    <h4>Numerical experiments with CESM</h4>
+                    <p>To quantify the effect of the spiciness anomalies on decadal SST variations in the tropical Pacific, we designed an experiment with the Community Earth System Model (CESM) together with collaborators from the National Center of Atmospheric Research (NCAR) in Boulder, Colorado. In this experiment, we impose strong spiciness anomalies in the subsurface Pacific Ocean and analyze how the surface ocean and the atmosphere react. This work is still in progress, and I hope to share some exciting results soon.</p>
                 </div>
+            
             </div>
 
             <div class="research-category">
-                <h3>Past</h3>
+                <h3>Past projects</h3>
+        
                 <div class="research-item">
-                    <h4>Previous Research Project</h4>
-                    <p>Description of a previous project, thesis, paper, field campaign, or other research experience.</p>
+                    <h4>Tropical Instability Waves in the Atlantic</h4>
+                    <div class="figure-beside">
+                        <div class="figure-text">
+                            <p>Sea surface temperature (SST) is a key parameter for air-sea interactions in the tropical oceans. A controlling process for tropical SST is turbulent mixing in the upper ocean, which transports heat from the mixed layer to the deeper ocean. Several processes can enhance the mixing, and Tropical Instability Waves (TIWs) are thought to be one of them. As a student research assistant, I focused on this hypothesis and investigated upper-ocean mixing during TIWs using data from long-term mooring observations in the tropical Atlantic. This work contributed to the EU Horizon 2020 project NextGEMS. </p>
+                            <p>The figure shows a composite of 12 selected TIWs during the time period 2014-2018. On average, the dissipation rate of turbulent kinetic energy is enhanced within TIWs. Pronounced dissipation rate maxima can be observed during the southward flow phase, which are related to reduced upper-ocean stratification and enhanced vertical shear of zonal current. </p>
+                        </div>
+                        <figure class="research-figure">
+                            <img src="images/compositeTIW.png" alt="Composite of 12 Tropical Instability Waves: meridional velocity, zonal velocity, density and dissipation rate over depth and time">
+                            <figcaption>Composite of 12 TIWs (2014–2018) at 0°, 23°W. From top to bottom: meridional velocity v, zonal velocity u, density σ, and dissipation rate of turbulent kinetic energy ε (log scale), over the upper 75 m of the water column.</figcaption>
+                        </figure>
+                    </div>
+                    <p>Read the full project report:</p>
+                    <a class="paper-card" href="https://doi.org/10.5281/zenodo.15189951" target="_blank" rel="noopener">
+                        <span class="paper-title">D6.3: Report describing the database of synoptic mixing events in the tropical Atlantic</span>
+                        <span class="paper-meta">Dengler, M., Fischer, T., Stockmayer, V. &amp; Melzer, H. · NextGEMS project deliverable (2024)</span>
+                        <span class="paper-link">Read the full project report →</span>
+                    </a>
                 </div>
                 <div class="research-item">
-                    <h4>Previous Project</h4>
-                    <p>Add another past research project here.</p>
+                    <h4>Hydrography of the Baltic Sea</h4>
+                    <p>As part of my bachelor thesis, I investigated how climatological changes of the last seven decades affect the hydrography of the Baltic Sea. For this purpose, observational data and data from a numerical circulation model of the Baltic Sea were analyzed. In addition, atmospheric parameters were considered to determine their influence on hydrographic variations. Sea surface temperature variations are closely related to changes in air temperature. Overall, the entire water column of the Baltic Sea has warmed over the period from 1950 to 2020. The trend is strongest at the sea surface, which has warmed by about 0.3-0.4°C per decade. For surface salinity, variability is pronounced on annual and decadal time scales and correlated with river water input to the Baltic Sea. Trend calculations show a significant decrease in surface salinity and an increase below the halocline. Annual and interannual variations in surface oxygen concentration are negatively correlated with water temperature. Increasing water temperatures affect oxygen solubility at the sea surface and enhance oxygen consumption by biogeochemical processes.
+
+                    </p>
+                    <p>Read the full story in <em>Oceanologia</em>:</p>
+                        <a class="paper-card" href="https://doi.org/10.1016/j.oceano.2023.02.002" target="_blank" rel="noopener">
+                            <span class="paper-title">Variations of temperature, salinity and oxygen of the Baltic Sea for the period 1950 to 2020</span>
+                            <span class="paper-meta">Stockmayer, V. &amp; Lehmann, A. · Oceanologia 65(3), 466–483 (2023)</span>
+                            <span class="paper-link">Read the paper →</span>
+                        </a>
+                
+                    
+                </div>
+            </div>
+
+                     <div class="research-category">
+                <h3>Fieldwork</h3>
+                <div class="research-item">
+                    <h4>Polar Climate</h4>
+                    <p>In 2023, I spent a semester abroad at the University Centre in Svalbard to learn about polar oceanography and polar meteorology. The highlight of each course was the ~2 week long field trip, one of them on board of the research vessel Helmer Hanssen and the other one at a remote research station in a small bay called Petuniabukta.  </p>
+
+                    <!-- Text with a photo beside it; "flip" puts the photo on the left, --w sets the photo width -->
+                    <h5 class="research-sub">Petuniabukta research station</h5>
+                    <div class="figure-beside">
+                        <div class="figure-text">
+                            <p>Weather observations in the Arctic are rare due to the remoteness and sometimes complex terrain. This is a major challenge for weather forecasting in the high Arctic. In order to improve weather prediction and climate models in the Arctic, it is important to conduct observations in this environment, compare them to existing model output and tune the models accordingly. With the AGF-213 course, I've had the opportunity to stay at a remote research station in Petuniabukta, close to a large sea-terminating glacier called Nordenskiöldbreen. We set up weather stations in front of the glacier to measure how the glacier impacts the lower atmosphere in the surrounding areas, and compare the results to a local weather forecasting system covering Svalbard. We found that the model is not able to represent the cold air flowing down from the glacier onto the bay and the fjord during our study period in August and September 2023, but shows a reverse pattern with higher temperatures in front of the glacier compared to the surroundings.      </p>
+                        </div>
+                        <figure class="field-photo" style="--w: 28%;">
+                            <img src="images/Glacier_instrument_Vera.jpg" alt="Setting up a weather station in front of a glacier">
+                        </figure>
+                    </div>
+
+                    <h5 class="research-sub">Student cruise with R/V Helmer Hanssen</h5>
+                    <div class="figure-beside flip">
+                        <div class="figure-text">
+                            <p>The objective of the cruise was to investigate the distribution and circulation of water masses within different fjords around Svalbard. In recent decades, Svalbard's fjords have been increasingly influenced by warm Atlantic Water. This can impact the Arctic Ocean substantially, primarily by enhancing sea-ice melting. We collected hydrographic data with a conductivity, temperature, and depth (CTD) sensor system, current measurements with two different Acoustic Doppler Current Profiler (ADCP), and recovered and re-deployed a mooring. </p>
+                        </div>
+                        <figure class="field-photo" style="--w: 42%;">
+                            <img src="images/DSCF3204 (1).jpg" alt="View from R/V Helmer Hanssen towards snow-covered mountains">
+                        </figure>
+                    </div>
+                    <p>After we collected all the data, I focused on the water mass analysis of Hornsund, a fjord on the southern tip of Spitsbergen. Glaciers around Hornsund are melting faster than anywhere else in Svalbard. Ocean-fjord interactions are suggested to play an important role here. Propagation of warm oceanic water into the fjord may increase the melt rates of the surrounding glaciers considerably. In September 2023, we were able to detect the signature of Atlantic Water (mixed with local fjord waters) in the fjord entrance. The inner parts of the fjord were characterized by cold, fresh local waters. Multi-year observations would be needed to understand how often and how far Atlantic Water enters the fjord, and how this changes over time. However, such data are sparse since Hornsund is remote and rarely visited by research vessels.   </p>
+                </div>
+                <div class="research-item">
+                    <h4>RV METEOR cruise M189</h4>
+                    <div class="figure-beside">
+                        <div class="figure-text">
+                            <p>Walvis Bay (Namibia) - Walvis Bay </p>
+                            <p>16th April - 13th May 2023</p>
+                            <p>Objective: measure the variability of the circulation and the coastal
+upwelling off Angola and Namibia.</p>
+                            <p>Tasks on board: Conductivity temperature-depth measurements and water sampling,
+microstructure sonde, moving vessel profiler, monitoring air-sea flux measurements.</p>
+
+                        </div>
+                        <figure class="field-photo" style="--w: 42%;">
+                            <img src="images/DSCF8478.jpg" alt="Sunset at sea seen from the deck of a research vessel">
+                        </figure>
+                    </div>
+                </div>
+                <div class="research-item">
+                    <h4>Ice Finse</h4>
+                    <div class="figure-beside flip">
+                        <div class="figure-text">
+                            <p>GEOV328: IceFinse - Arctic climate research and fieldwork (March 2023)</p>
+                            <p></p>
+                            <p>Project: Albedo of snow in the Finse area (Norway). Reflectance measurements of different snow surfaces to study the effects of impurities and disturbances on the reflectance of snow surfaces.</p>
+                        </div>
+                        <figure class="field-photo" style="--w: 42%;">
+                            <img src="images/DSCF7570 (1).jpg" alt="Working with an instrument in the snow">
+                        </figure>
+                    </div>
                 </div>
             </div>
         </div>
@@ -121,18 +279,120 @@
 
     <section id="photography" class="photography">
         <h2 class="section-title">PHOTOGRAPHY</h2>
-        <p class="photo-intro">Photography is another way I explore and document the environments that I study. This space will eventually showcase selected work.</p>
-        <div class="photo-grid">
-            <div class="photo-placeholder">PHOTO</div>
-            <div class="photo-placeholder">PHOTO</div>
-            <div class="photo-placeholder">PHOTO</div>
-            <div class="photo-placeholder">PHOTO</div>
-            <div class="photo-placeholder">PHOTO</div>
-            <div class="photo-placeholder">PHOTO</div>
+        <!-- <p class="photo-intro">In my free time, I love to go outside and explore the environment around me. Mostly somewhere in the mountains (preferrably for several days to weeks just with my tent and camera) or in the streets of a city. When I bring my camera, I see the world around me in terms of motifs and frames, and it helps me to slow down and focus, think about what makes this scene special, and appreciating the details. While mostly using a lightweight and compact mirorless system camera, I recently discovered an old treasure: a film camera. Learning about shooting film and developping it myself has been one of the most fun experiences in my photographic journey.  I love how careful and thoughtful every step needs to be, the excitment which gets stronger and stronger at every step and finally, to hold the final results in your hands knowing how much time and effort went into the print.   </p>-->
+        
+        
+        <p class="photo-intro">In my free time, I love to go outside and explore the environment around me. Mostly somewhere in the mountains, preferably for several days or weeks with just my tent and camera, or wandering through the streets of a city.</p>
+        <p class="photo-intro">While I mostly use a lightweight and compact mirrorless camera, I recently rediscovered an old treasure: a film camera. Learning to shoot film and develop it myself has been one of the most rewarding experiences in my photographic journey. I love how much precise every step has to be, and how the excitement builds throughout the process. And it is incredibly satisfying to finally hold the finished result in your hands, knowing how much time, care, and effort went into creating it.</p>
+        
+        <p class="photo-intro">Most of my photographs are black and white. Without color, an image is reduced to its structure: lines, repeating patterns, reflections, and the contrast between light and shadow. That is mainly what interests me.  </p>
+        <div class="research-category">
+                <h3>Landscape</h3>
+
+        <div class="photo-mosaic">
+            <!-- Norway & Svalbard: one wide photo, then a tall photo next to two stacked ones -->
+            <div class="mosaic-group">
+                <div class="mosaic-row">
+                    <img src="images/5F1B8040-8AF1-4DFF-8817-D89086ED35CA.jpg" style="--r: 1.5;" alt="Mountains in Norway">
+                </div>
+                <div class="mosaic-row">
+                    <img class="fill" src="images/DSCF1280.jpg" style="--r: .667;" alt="Senja, Norway">
+                    <div class="mosaic-stack" style="--r: .75;">
+                        <img src="images/DSCF3247 (1).jpg" alt="Hornsund, Svalbard">
+                        <img src="images/DSCF3246.jpg" alt="Hornsund, Svalbard">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kebnekaise: tall photo framed by two wide ones -->
+            <div class="mosaic-group">
+                <div class="mosaic-row">
+                    <img src="images/DSCF7857.jpg" style="--r: 1.5;" alt="Kebnekaise, Sweden">
+                    <img src="images/DSCF7859.jpg" style="--r: .667;" alt="Kebnekaise, Sweden">
+                    <img src="images/DSCF7869.jpg" style="--r: 1.5;" alt="Kebnekaise, Sweden">
+                </div>
+            </div>
+
+            <!-- Namibia: two stacked photos next to one large one -->
+            <div class="mosaic-group">
+                <div class="mosaic-row">
+                    <div class="mosaic-stack" style="--r: .75;">
+                        <img src="images/recover_0859.jpg" alt="Dunes in Namibia">
+                        <img src="images/recover_1074.jpg" alt="Dunes in Namibia">
+                    </div>
+                    <img class="fill" src="images/recover_0870.jpg" style="--r: 1.5;" alt="Dunes in Namibia">
+                </div>
+            </div>
         </div>
+                
+            </div>
+
+
+        <div class="research-category">
+                <h3>Architecture and street photography</h3>
+
+        <div class="photo-mosaic">
+            <!-- Staircases: one wide photo, then three side by side -->
+            <div class="mosaic-group">
+                <div class="mosaic-row">
+                    <img src="images/DSCF1982.jpg" style="--r: 1.5;" alt="Stuttgart Library">
+                </div>
+                <div class="mosaic-row">
+                    <img src="images/DSCF6390.jpg" style="--r: 1.5;" alt="Staircase in Aalborg">
+                    <img src="images/DSCF6343.jpg" style="--r: 1.5;" alt="Staircase in Aalborg">
+                </div>
+
+                <img src="images/DSCF6413.jpg" style="--r: 1.5;" alt="Staircase in Aalborg">
+
+            </div>
+
+            <!-- Streets: wide photo next to a tall one -->
+            <div class="mosaic-group">
+                <div class="mosaic-row">
+                    <img src="images/DSCF7762.jpg" style="--r: 1.5;" alt="Bergen after rain">
+                    <img src="images/DSCF6008.jpg" style="--r: .667;" alt="Streets of Bordeaux">
+                </div>
+            </div>
+
+            <!-- Train station: tall photo next to a wide one -->
+            <div class="mosaic-group">
+                <div class="mosaic-row">
+                    <img src="images/DSCF8587.jpg" style="--r: .667;" alt="Tokyo train station">
+                    <img src="images/DSCF8578.jpg" style="--r: 1.5;" alt="Tokyo train station">
+                </div>
+            </div>
+        </div>
+                
+            </div>
+
+
+        <div class="research-category">
+                <h3>Analog</h3>
+            <p>This is a selection of photographs from the ART107B course I took in Spring 2026. 
+            The process from taking the photograph on 35mm black-and-white film to producing the final print can take several days. 
+            First, the exposed film needs to be developed, followed by washing and drying the negatives. 
+            Once dry, the film can be cut and sleeved. 
+            After selecting the negatives I want to print, I use an enlarger to project each image onto light-sensitive photographic paper. 
+            The finished photographs are 8" × 10" gelatin silver prints made from 35mm black-and-white negatives.  
+             </p>
+            
+            <div class="photo-stack">
+                <img src="images/Stockmayer_Vera_06.jpg" alt="Analog print 06">
+                <div class="photo-pair">
+                    <img src="images/Stockmayer_Vera_01.jpg" style="transform: scale(1.05);" alt="Analog print 01">
+                    <img src="images/Stockmayer_Vera_05.jpg" alt="Analog print 05">
+                </div>
+                <img src="images/Stockmayer_Vera_07.jpg" alt="Analog print 07">
+                <img src="images/Stockmayer_Vera_13.jpg" alt="Analog print 13">
+            </div>
+
+            </div>
+
+
     </section>
 
-    <footer>
+    <footer id="contact">
+        <p>Get in touch: <a href="mailto:verasto@hawaii.edu" style="color: inherit;">verasto@hawaii.edu</a></p>
         <p>© 2026 Vera Stockmayer</p>
     </footer>
 
